@@ -1,44 +1,44 @@
-'use strict';
+"use strict";
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
-    await queryInterface.createTable('students', {
+    await queryInterface.createTable("students", {
       id: {
         allowNull: false,
         primaryKey: true,
-        type: Sequelize.UUID
+        type: Sequelize.UUID,
       },
       fullName: {
         type: Sequelize.STRING,
-        allowNull:false
+        allowNull: false,
       },
       stack: {
         type: Sequelize.STRING,
-        allowNull:false
+        allowNull: false,
       },
-      gender:{
-        type:Sequelize.STRING,
-        allowNull:false
+      gender: {
+        type: Sequelize.STRING,
+        allowNull: false,
       },
-      centre:{
-        type:Sequelize.STRING,
-        allowNull:false
+      centre: {
+        type: Sequelize.STRING,
+        allowNull: false,
       },
       email: {
         type: Sequelize.STRING,
-        allowNull:false
+        allowNull: false,
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
       },
       updatedAt: {
         allowNull: false,
-        type: Sequelize.DATE
-      }
+        type: Sequelize.DATE,
+      },
     });
   },
   async down(queryInterface, Sequelize) {
-    await queryInterface.dropTable('students');
-  }
+    await queryInterface.dropTable("students");
+  },
 };

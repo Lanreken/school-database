@@ -1,17 +1,20 @@
 const express = require('express');
-const PORT = 8080;
 const sequelize = require("./database/database");
-const router = require('./routes/studentRouter');
+const PORT = process.env.PORT;
+const studentRouter = require('./routes/studentRouter');
+const gradeRouter = require("./routes/gradeRouter")
+
 
 const app = express();
 app.use(express.json());
 
-app.use(router);
+app.use(studentRouter);
+app.use(gradeRouter);
 
 const startServer = async ()=>{
 try {
   await sequelize.authenticate();
-  console.log('Connection has been established successfully.');
+  console.log('Database connection has been established successfully.');
 } catch (error) {
   console.error('Unable to connect to the database:', error.message);
 }}

@@ -1,69 +1,73 @@
-const { Sequelize, DataTypes, Model, } = require('sequelize');
-const sequelize = require('../database/database');
-const Student = require('./students');
+const { Sequelize, DataTypes, Model } = require("sequelize");
+const sequelize = require("../database/database");
+const Student = require("./students");
 
-class Student_grade extends Model { }
+class student_grade extends Model {}
 
-Student_grade.init(
+student_grade.init(
   {
     // Model attributes are defined here
     id: {
       allowNull: false,
       primaryKey: true,
       type: DataTypes.UUID,
-      defaultValue: DataTypes.UUIDV4
+      defaultValue: DataTypes.UUIDV4,
     },
     week: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
     },
     punctuality: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
     },
     assignment: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
     },
     classwork: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
     },
     personal_defence: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
     },
     attendance: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
+    },
+    total: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
     },
     studentId: {
       type: DataTypes.UUID,
       allowNull: false,
       references: {
-        model: Student,
-        key: 'id'
-      }
-    },
-    total: {
-      type: DataTypes.INTEGER,
-      allowNull: false
+        model: "students",
+        key: "id",
+      },
     },
   },
   {
     // Other model options go here
     sequelize, // We need to pass the connection instance
-    modelName: 'student_grade', // We need to choose the model name
-    timestamps: true
-  },
+    modelName: "student_grade", // We need to choose the model name
+    timestamps: true,
+  }
 );
-
-Student.hasMany(Student_grade, {
-  foreignKey: 'studentId',
-  as: 'Scores'
+Student.hasMany(student_grade, {
+  foreignKey: "studentId",
+  as: "Scores",
+  onDelete: "CASCADE",
+  onUpdate: "CASCADE",
 });
 
-Student_grade.belongsTo(Student);
+student_grade.belongsTo(Student, {
+  foreignKey: "studentId",
+  as: "student",
+});
 
 // the defined model is the class itself
-module.exports = Student_grade;
+module.exports = student_grade;

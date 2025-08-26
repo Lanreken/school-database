@@ -1,56 +1,60 @@
-'use strict';
+"use strict";
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
-    await queryInterface.createTable('student_grade', {
+    await queryInterface.createTable("student_grades", {
       id: {
         allowNull: false,
         primaryKey: true,
-        type: Sequelize.UUID
+        type: Sequelize.UUID,
       },
       week: {
         type: Sequelize.INTEGER,
-        allowNull: false    
+        allowNull: false,
       },
       punctuality: {
         type: Sequelize.INTEGER,
-        allowNull: false
+        allowNull: false,
       },
       assignment: {
         type: Sequelize.INTEGER,
-        allowNull: false
+        allowNull: false,
       },
       classwork: {
         type: Sequelize.INTEGER,
-        allowNull: false
+        allowNull: false,
       },
       personal_defence: {
         type: Sequelize.INTEGER,
-        allowNull: false
+        allowNull: false,
       },
       attendance: {
         type: Sequelize.INTEGER,
-        allowNull: false
-      },
-      studentId: {
-        type: Sequelize.UUID,
-        allowNull: false
+        allowNull: false,
       },
       total: {
         type: Sequelize.INTEGER,
-        allowNull: false
+        allowNull: false,
+      },
+      studentId: {
+        type: Sequelize.UUID,
+        allowNull: false,
+        references: {
+          model: "students",
+          key: "id",
+        },
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
       },
       updatedAt: {
         allowNull: false,
-        type: Sequelize.DATE
-      }
+        type: Sequelize.DATE,
+      },
     });
   },
   async down(queryInterface, Sequelize) {
-    await queryInterface.dropTable('student_grade');
-  }
+    await queryInterface.dropTable("student_grades");
+  },
 };
