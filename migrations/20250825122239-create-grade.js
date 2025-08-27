@@ -39,10 +39,6 @@ module.exports = {
       studentId: {
         type: Sequelize.UUID,
         allowNull: false,
-        references: {
-          model: "students",
-          key: "id",
-        },
       },
       createdAt: {
         allowNull: false,

@@ -11,22 +11,18 @@ exports.addGrade = async (req, res) => {
         message: "Student not found",
       });
     }
-    // const studentHasBeenGradedForTheWeek = await Grade.findOne({ where: { week: week } });
-    // console.log(studentHasBeenGradedForTheWeek);
+    const studentHasBeenGradedForTheWeek = await Grade.findOne({ where: { week: week, studentId: studentId } });
+    console.log(studentHasBeenGradedForTheWeek);
 
-    // console.log(week);
+    console.log(week);
 
-    // if (studentHasBeenGradedForTheWeek) {
-    //   return res.status(400).json({
-    //     message: `Student has been graded for the week:${week}`,
-    //     data: studentHasBeenGradedForTheWeek,
-    //   });
-    //   console.log(studentHasBeenGradedForTheWeek);
-    // } else if (error) {
-    //   return res.status(404).json({
-    //     error: error.message,
-    //   });
-    // }
+    if (studentHasBeenGradedForTheWeek) {
+      return res.status(404).json({
+        message: `Student has been graded for the week:${week}`,
+        data: studentHasBeenGradedForTheWeek,
+      });
+      console.log(studentHasBeenGradedForTheWeek);
+    }
     const total = (punctuality + assignment + classwork + personal_defence + attendance) % 100;
 
     const grade = await Grade.create({
